@@ -261,6 +261,64 @@ export function drawHouse(ctx, px, py, pw, ph, wing, houseIndex, twin, found = n
   if (!mini) txt(ctx, "SEEDS", X(0.142), Y(0.718), 12 * S, "#7a4a2e", 900);
   line(ctx, X(0.90), Y(0.72), X(0.93), Y(0.82), "#8a5a2e", 5 * S);
   poly(ctx, [[X(0.915), Y(0.815)], [X(0.945), Y(0.815)], [X(0.93), Y(0.855)]], "#9aa4ae");
+  // --- density pass: shelves, props, animals, string lights ---
+  // wall shelves with jars and pots, both sides (lookalikes)
+  for (const sx of [0.185, 0.745]) {
+    for (let r = 0; r < 2; r++) {
+      const sy = 0.40 + r * 0.085;
+      ctx.fillStyle = "#b5793c"; rr(ctx, X(sx), Y(sy + 0.035), 62 * S, 7 * S, 3 * S); ctx.fill();
+      for (let i = 0; i < 4; i++) {
+        const jx = X(sx + 0.012 + i * 0.032);
+        if ((i + r) % 2) { plant(ctx, jx, Y(sy + 0.03), 0.42 * S, wing, wing.plant, wing.flower); }
+        else {
+          ctx.fillStyle = ["#e88aa0", "#9fd4e8", "#ffd94d", "#b5d99c"][(i + r * 2) % 4];
+          rr(ctx, jx - 8 * S, Y(sy) + 2 * S, 16 * S, 26 * S, 5 * S); ctx.fill();
+          ctx.fillStyle = "#8a5a2e"; rr(ctx, jx - 8 * S, Y(sy) - 3 * S, 16 * S, 7 * S, 3 * S); ctx.fill();
+        }
+      }
+    }
+  }
+  // string lights under the roof ridge
+  for (let i = 0; i < 9; i++) {
+    const u = 0.20 + i * 0.075, v = 0.255 + Math.sin(i / 8 * Math.PI) * 0.02;
+    line(ctx, X(u), Y(v - 0.02), X(u), Y(v), "#8a7250", 1.8 * S);
+    circ(ctx, X(u), Y(v + 0.012), 5.5 * S, ["#ffd94d", "#ff9e7a", "#9fd4e8"][i % 3]);
+  }
+  // floor props: wheelbarrow, sacks, buckets, stool, hose coil
+  poly(ctx, [[X(0.085), Y(0.735)], [X(0.155), Y(0.735)], [X(0.14), Y(0.775)], [X(0.10), Y(0.775)]], "#2e9e7b");
+  circ(ctx, X(0.12), Y(0.79), 9 * S, "#5a4632");
+  line(ctx, X(0.15), Y(0.75), X(0.185), Y(0.72), "#8a5a2e", 4 * S);
+  circ(ctx, X(0.115), Y(0.73), 11 * S, wing.leaf2); circ(ctx, X(0.14), Y(0.725), 9 * S, wing.flower);
+  for (const [u, c] of [[0.885, "#e88a4a"], [0.915, "#5a8ac9"]]) {
+    poly(ctx, [[X(u - 0.02), Y(0.75)], [X(u + 0.02), Y(0.75)], [X(u + 0.015), Y(0.79)], [X(u - 0.015), Y(0.79)]], c);
+  }
+  ctx.fillStyle = "#d9b98a"; rr(ctx, X(0.565), Y(0.72), 34 * S, 9 * S, 4 * S); ctx.fill();
+  line(ctx, X(0.575), Y(0.735), X(0.57), Y(0.775), "#b5793c", 5 * S);
+  line(ctx, X(0.615), Y(0.735), X(0.62), Y(0.775), "#b5793c", 5 * S);
+  ctx.strokeStyle = "#2e9e7b"; ctx.lineWidth = 5 * S;
+  ctx.beginPath(); ctx.arc(X(0.455), Y(0.815), 15 * S, 0, 7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(X(0.455), Y(0.815), 8 * S, 0, 7); ctx.stroke();
+  // dog + third small gardener + shrubs in the corners
+  ctx.fillStyle = "#c98a4a"; ctx.beginPath(); ctx.ellipse(X(0.70), Y(0.845), 17 * S, 10 * S, 0, 0, 7); ctx.fill();
+  circ(ctx, X(0.735), Y(0.83), 9 * S, "#c98a4a");
+  poly(ctx, [[X(0.73), Y(0.822)], [X(0.738), Y(0.80)], [X(0.745), Y(0.825)]], "#a86a34");
+  line(ctx, X(0.685), Y(0.85), X(0.68), Y(0.875), "#a86a34", 4.5 * S);
+  line(ctx, X(0.715), Y(0.85), X(0.72), Y(0.875), "#a86a34", 4.5 * S);
+  ctx.strokeStyle = "#c98a4a"; ctx.lineWidth = 4 * S;
+  ctx.beginPath(); ctx.moveTo(X(0.665), Y(0.84)); ctx.quadraticCurveTo(X(0.64), Y(0.82), X(0.645), Y(0.80)); ctx.stroke();
+  circ(ctx, X(0.738), Y(0.83), 1.6 * S, INK);
+  gardener(ctx, X(0.255), Y(0.83), 0.78 * S, "#e4572e", "#5a8ac9");
+  for (const u of [0.075, 0.925]) {
+    circ(ctx, X(u), Y(0.68), 20 * S, wing.leaf);
+    circ(ctx, X(u + (u < 0.5 ? 0.03 : -0.03)), Y(0.655), 15 * S, wing.leaf2);
+    circ(ctx, X(u), Y(0.66), 5 * S, wing.flower);
+    circ(ctx, X(u + 0.015), Y(0.695), 4.5 * S, wing.accent);
+  }
+  // distant rooftops + trees outside the glass
+  for (const [u, c] of [[0.045, "#e8a33c"], [0.925, "#d94f9e"]]) {
+    poly(ctx, [[X(u - 0.035), Y(0.30)], [X(u), Y(0.255)], [X(u + 0.035), Y(0.30)]], c);
+    ctx.fillStyle = "#fff6e3"; rr(ctx, X(u - 0.028), Y(0.30), 28 * S, 30 * S, 3 * S); ctx.fill();
+  }
   void rand;
   // found rings, numbered, on both pictures
   let n = 0;

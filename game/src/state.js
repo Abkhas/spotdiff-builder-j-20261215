@@ -94,6 +94,8 @@ export function shotState(view) {
     for (const id of ["sign", "can", "fruit", "clock", "flowers", "hat", "finial"]) g.found.add(id);
     g.score = 1175; g.streak = 3; g.timeLeft = 52;
     g.message = "The watering can turned teal. +100";
+    g.popup = { u: 0.24, v: 0.64, text: "+100" };
+    g.lastWrong = { u: 0.575, v: 0.665 };
   } else if (view === "late") {
     g.house = 7; // Desert Glass, Cactus House 2/3
     for (const id of ["sign", "finial", "fruit", "flowers", "can", "hat", "gauge"]) g.found.add(id);

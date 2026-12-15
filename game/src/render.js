@@ -70,6 +70,14 @@ export function drawGame(ctx, g, view = "cover") {
     }
     ctx.setLineDash([]);
   }
+  if (g.popup) {
+    for (const px of [12, 518]) {
+      const x = px + g.popup.u * pw, y = py + g.popup.v * ph;
+      ctx.fillStyle = "rgba(255,246,227,0.95)"; rr(ctx, x - 34, y - 18, 68, 34, 12); ctx.fill();
+      ctx.strokeStyle = "#e8a33c"; ctx.lineWidth = 2.4; rr(ctx, x - 34, y - 18, 68, 34, 12); ctx.stroke();
+      txt(ctx, g.popup.text, x, y, 20, "#c96a1b", "center", 900);
+    }
+  }
   if (g.lastWrong) {
     for (const px of [12, 518]) {
       const x = px + g.lastWrong.u * pw, y = py + g.lastWrong.v * ph;
